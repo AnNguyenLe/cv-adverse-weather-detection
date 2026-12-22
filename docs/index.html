@@ -21,17 +21,8 @@
         }
       } catch (e) {}
       if (mode === 'auto') {
-        try {
-          var hParts = new Intl.DateTimeFormat('en-GB', {
-            timeZone: 'Asia/Ho_Chi_Minh',
-            hour: '2-digit',
-            hour12: false
-          }).formatToParts(new Date());
-          var hr = Number((hParts.find(function (p) { return p.type === 'hour'; }) || {}).value || 12) % 24;
-          mode = (hr >= 18 || hr < 6) ? 'dark' : 'light';
-        } catch (e) {
-          mode = 'light';
-        }
+        var hr = new Date().getHours();
+        mode = (hr >= 18 || hr < 6) ? 'dark' : 'light';
       }
       document.documentElement.setAttribute('data-mode', mode);
     })();
@@ -56,17 +47,19 @@
       <span class="breadcrumb-right">
         <select id="theme-select" class="theme-select" aria-label="Seasonal theme">
           <option value="auto">Auto (❄️ Winter)</option>
-          <option value="winter">❄️ Winter Holiday</option>
-          <option value="tet">🏮 Tết / Lunar New Year</option>
+          <option value="winter">❄️ Winter</option>
+          <option value="tet">🏮 Tết</option>
           <option value="spring">🌼 Spring</option>
           <option value="summer">☀️ Summer</option>
           <option value="autumn">🍁 Autumn</option>
         </select>
-        <select id="mode-select" class="theme-select" aria-label="Reading mode">
-          <option value="auto">Auto (☀️ Day)</option>
-          <option value="light">☀️ Light</option>
-          <option value="dark">🌙 Dark</option>
-        </select>
+        <div class="mode-switch-group">
+          <button type="button" id="mode-switch" class="mode-switch" role="switch" aria-checked="false" aria-label="Toggle dark or light theme">
+            <span class="mode-icon mode-sun" aria-hidden="true">☀️</span>
+            <span class="mode-track"><span class="mode-thumb"></span></span>
+            <span class="mode-icon mode-moon" aria-hidden="true">🌙</span>
+          </button>
+        </div>
         <a href="https://github.com/AnNguyenLe/cv-adverse-weather-detection">Codebase Repo &rarr;</a>
       </span>
     </div>
@@ -159,6 +152,168 @@
           <path d="M0,-64 L12,-28 L42,-36 L26,-6 L54,10 L20,18 L24,42 L4,30 L4,68 L-4,68 L-4,30 L-24,42 L-20,18 L-54,10 L-26,-6 L-42,-36 L-12,-28 Z" fill="#ea580c" fill-opacity="0.6" stroke="#7c2d12" stroke-width="2" />
         </g>
       </svg>
+
+      <!-- Dark-mode seasonal emblems -->
+      <svg class="emblem emblem-winter-dark" viewBox="0 0 380 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="88" cy="36" r="2" fill="#e0f2fe" /><circle cx="142" cy="24" r="2.2" fill="#bae6fd" />
+        <circle cx="292" cy="32" r="2.5" fill="#fde047" /><circle cx="344" cy="54" r="1.8" fill="#e0f2fe" />
+        <g transform="translate(298,114)">
+          <polygon points="0,-58 -24,-20 -12,-20 -34,14 -16,14 -44,54 44,54 16,14 34,14 12,-20 24,-20" fill="#14532d" stroke="#22c55e" stroke-width="1.4" stroke-opacity="0.65" />
+          <rect x="-7" y="54" width="14" height="20" fill="#78350f" />
+          <polygon points="0,-72 3.5,-63 13,-63 5.5,-57 8,-48 0,-53.5 -8,-48 -5.5,-57 -13,-63 -3.5,-63" fill="#fde047" />
+          <circle cx="-8" cy="-10" r="3" fill="#ef4444" /><circle cx="10" cy="4" r="3" fill="#fde047" />
+          <circle cx="-14" cy="26" r="3.2" fill="#38bdf8" /><circle cx="16" cy="32" r="3" fill="#ef4444" />
+          <circle cx="0" cy="42" r="3.2" fill="#fb923c" />
+        </g>
+        <g transform="translate(64,158)">
+          <rect x="6" y="34" width="88" height="72" fill="#1e293b" stroke="#475569" stroke-width="1.4" />
+          <rect x="16" y="44" width="68" height="32" rx="3" fill="#f59e0b" fill-opacity="0.45" stroke="#fde047" stroke-width="1.2" />
+          <rect x="6" y="76" width="88" height="8" fill="#78350f" />
+          <polygon points="-4,34 50,4 104,34" fill="#991b1b" stroke="#fca5a5" stroke-width="1.4" />
+          <circle cx="10" cy="36" r="2.6" fill="#fde047" /><circle cx="30" cy="36" r="2.6" fill="#fb923c" />
+          <circle cx="50" cy="36" r="2.6" fill="#fde047" /><circle cx="70" cy="36" r="2.6" fill="#ef4444" />
+          <circle cx="90" cy="36" r="2.6" fill="#fde047" />
+          <rect x="44" y="68" width="9" height="8" rx="1.5" fill="#e2e8f0" />
+          <path d="M48,65 Q46,61 49,58 M52,65 Q50,61 53,58" stroke="#fef9c3" stroke-width="1.2" stroke-linecap="round" />
+        </g>
+        <g transform="translate(174,170)">
+          <rect x="4" y="28" width="76" height="66" fill="#1e293b" stroke="#475569" stroke-width="1.4" />
+          <rect x="14" y="38" width="56" height="28" rx="3" fill="#fbbf24" fill-opacity="0.4" stroke="#fde047" stroke-width="1.2" />
+          <polygon points="-4,28 42,2 88,28" fill="#0f766e" stroke="#5eead4" stroke-width="1.3" />
+          <circle cx="10" cy="30" r="2.4" fill="#fde047" /><circle cx="28" cy="30" r="2.4" fill="#ef4444" />
+          <circle cx="46" cy="30" r="2.4" fill="#fde047" /><circle cx="64" cy="30" r="2.4" fill="#fb923c" />
+          <circle cx="78" cy="30" r="2.4" fill="#fde047" />
+        </g>
+        <g fill="#0f172a" stroke="#64748b" stroke-width="0.9">
+          <circle cx="152" cy="236" r="5" /><path d="M145,264 L147,242 L157,242 L159,264 Z" />
+          <circle cx="166" cy="242" r="4" /><path d="M161,264 L163,247 L169,247 L171,264 Z" />
+          <circle cx="268" cy="238" r="5" /><path d="M261,264 L263,244 L273,244 L275,264 Z" />
+        </g>
+        <rect x="0" y="264" width="380" height="16" fill="#0f172a" fill-opacity="0.85" />
+      </svg>
+
+      <svg class="emblem emblem-tet-dark" viewBox="0 0 380 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="304" cy="54" r="34" fill="#fef08a" fill-opacity="0.2" />
+        <circle cx="304" cy="54" r="22" fill="#fef9c3" stroke="#fde047" stroke-width="1.5" />
+        <circle cx="104" cy="32" r="1.8" fill="#fef9c3" /><circle cx="222" cy="28" r="2" fill="#fde047" />
+        <g transform="translate(36,110)">
+          <polygon points="0,46 88,8 176,46" fill="#7c2d12" stroke="#fdba74" stroke-width="1.4" />
+          <rect x="14" y="46" width="148" height="68" fill="#451a03" fill-opacity="0.88" stroke="#b45309" stroke-width="1.2" />
+          <rect x="72" y="64" width="30" height="50" fill="#fde047" fill-opacity="0.72" />
+          <rect x="28" y="66" width="24" height="20" fill="#fef08a" fill-opacity="0.6" />
+          <line x1="16" y1="46" x2="16" y2="114" stroke="#d97706" stroke-width="2.5" />
+          <line x1="160" y1="46" x2="160" y2="114" stroke="#d97706" stroke-width="2.5" />
+        </g>
+        <path d="M0,224 Q190,214 380,224 L380,280 L0,280 Z" fill="#29150b" fill-opacity="0.92" />
+        <g transform="translate(296,216)">
+          <ellipse cx="0" cy="18" rx="22" ry="6" fill="#ea580c" fill-opacity="0.55" />
+          <path d="M-8,18 Q-4,4 0,12 Q4,2 8,18 Z" fill="#fb923c" />
+          <path d="M-4,18 Q0,7 4,18 Z" fill="#fef08a" />
+          <rect x="-15" y="-6" width="30" height="20" rx="4" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2" />
+          <ellipse cx="0" cy="-6" rx="16" ry="3.5" fill="#94a3b8" />
+          <path d="M-7,-12 Q-11,-22 -5,-30 M0,-14 Q4,-24 -1,-34 M8,-12 Q12,-21 7,-28" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.72" />
+        </g>
+        <rect x="44" y="246" width="76" height="10" rx="3" fill="#ca8a04" fill-opacity="0.65" />
+        <g fill="#f8fafc" stroke="#94a3b8" stroke-width="1">
+          <circle cx="62" cy="222" r="5" fill="#fde68a" /><path d="M57,219 Q62,214 67,219" stroke="#f8fafc" stroke-width="2.5" />
+          <path d="M55,246 L57,228 L67,228 L69,246 Z" fill="#e2e8f0" />
+          <circle cx="84" cy="222" r="5" fill="#fde68a" /><path d="M79,219 Q84,214 89,219" stroke="#f8fafc" stroke-width="2.5" />
+          <path d="M77,246 L79,228 L89,228 L91,246 Z" fill="#cbd5e1" />
+          <circle cx="106" cy="224" r="4.8" fill="#fde68a" /><path d="M99,246 L101,230 L111,230 L113,246 Z" fill="#fca5a5" />
+        </g>
+        <g>
+          <circle cx="148" cy="212" r="5.2" fill="#fde68a" /><path d="M141,246 L143,219 L153,219 L155,246 Z" fill="#dc2626" />
+          <circle cx="168" cy="214" r="5" fill="#fde68a" /><path d="M161,246 L163,221 L173,221 L175,246 Z" fill="#eab308" />
+          <circle cx="254" cy="212" r="5.2" fill="#fde68a" /><path d="M247,246 L249,219 L259,219 L261,246 Z" fill="#0284c7" />
+          <circle cx="332" cy="215" r="5" fill="#fde68a" /><path d="M325,246 L327,222 L337,222 L339,246 Z" fill="#ef4444" />
+        </g>
+        <g>
+          <circle cx="196" cy="230" r="4.2" fill="#fde68a" /><path d="M191,252 L192,235 L200,235 L201,252 Z" fill="#f97316" />
+          <circle cx="215" cy="228" r="4.2" fill="#fde68a" /><path d="M210,252 L211,233 L219,233 L220,252 Z" fill="#22c55e" />
+          <circle cx="234" cy="231" r="4" fill="#fde68a" /><path d="M229,252 L230,236 L238,236 L239,252 Z" fill="#facc15" />
+          <line x1="204" y1="234" x2="208" y2="220" stroke="#fde047" stroke-width="1.2" />
+          <circle cx="208" cy="217" r="4" fill="#ef4444" stroke="#fde047" stroke-width="1" />
+        </g>
+      </svg>
+
+      <svg class="emblem emblem-spring-dark" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M292,38 A18,18 0 1,0 314,62 A14,14 0 1,1 292,38 Z" fill="#fde68a" fill-opacity="0.72" />
+        <circle cx="136" cy="40" r="1.8" fill="#fef9c3" /><circle cx="242" cy="30" r="1.5" fill="#fef08a" />
+        <path d="M360,218 C296,188 242,168 176,128 C134,102 98,92 60,96" stroke="#8c6248" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.88" />
+        <path d="M254,172 C240,132 232,96 226,58" stroke="#8c6248" stroke-width="2.8" stroke-linecap="round" stroke-opacity="0.78" />
+        <path d="M188,136 C168,162 146,182 118,196" stroke="#8c6248" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.72" />
+        <g transform="translate(182,120) rotate(-25)">
+          <path d="M0,-18 C8,-10 9,4 0,10 C-9,4 -8,-10 0,-18 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1" />
+          <path d="M-7,4 Q0,14 7,4 L3,12 L-3,12 Z" fill="#16a34a" />
+        </g>
+        <g transform="translate(268,164) rotate(18) scale(0.92)">
+          <path d="M0,-18 C8,-10 9,4 0,10 C-9,4 -8,-10 0,-18 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1" />
+          <path d="M-7,4 Q0,14 7,4 L3,12 L-3,12 Z" fill="#15803d" />
+        </g>
+        <g transform="translate(114,96) rotate(-38) scale(0.8)">
+          <path d="M0,-16 C7,-8 8,4 0,9 C-8,4 -7,-8 0,-16 Z" fill="#eab308" stroke="#a16207" stroke-width="1" />
+          <path d="M-6,4 Q0,12 6,4 Z" fill="#16a34a" />
+        </g>
+        <g transform="translate(132,184) rotate(32) scale(0.75)">
+          <path d="M0,-16 C7,-8 8,4 0,9 C-8,4 -7,-8 0,-16 Z" fill="#facc15" stroke="#a16207" stroke-width="1" />
+          <path d="M-6,4 Q0,12 6,4 Z" fill="#16a34a" />
+        </g>
+        <g transform="translate(228,60) rotate(12) scale(0.82)">
+          <path d="M0,-16 C7,-8 8,4 0,9 C-8,4 -7,-8 0,-16 Z" fill="#f472b6" stroke="#be185d" stroke-width="1" />
+          <path d="M-6,4 Q0,12 6,4 Z" fill="#15803d" />
+        </g>
+        <ellipse cx="218" cy="148" rx="10" ry="4.5" transform="rotate(-30 218 148)" fill="#22c55e" fill-opacity="0.78" />
+        <ellipse cx="308" cy="138" rx="9" ry="4" transform="rotate(24 308 138)" fill="#16a34a" fill-opacity="0.78" />
+      </svg>
+
+      <svg class="emblem emblem-summer-dark" viewBox="0 0 380 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M310,36 A16,16 0 1,0 328,58 A12,12 0 1,1 310,36 Z" fill="#fef08a" fill-opacity="0.78" />
+        <circle cx="96" cy="36" r="1.6" fill="#e0f2fe" /><circle cx="188" cy="28" r="1.8" fill="#fef9c3" />
+        <path d="M0,214 Q95,186 205,208 Q295,226 380,200 L380,280 L0,280 Z" fill="#064e3b" fill-opacity="0.88" />
+        <path d="M0,234 Q130,208 260,232 Q325,244 380,224 L380,280 L0,280 Z" fill="#022c22" fill-opacity="0.92" />
+        <path d="M54,234 Q48,200 38,184 M60,234 Q64,198 72,182 M148,224 Q142,190 132,174 M262,232 Q268,196 278,182 M324,224 Q318,192 310,176" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45" />
+        <path d="M98,176 Q116,158 134,166" stroke="#bef264" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.55" />
+        <path d="M214,154 Q236,136 254,148" stroke="#fef08a" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.55" />
+        <circle cx="96" cy="176" r="9" fill="#bef264" fill-opacity="0.24" /><circle cx="96" cy="176" r="3.2" fill="#fef08a" />
+        <circle cx="136" cy="166" r="11" fill="#facc15" fill-opacity="0.28" /><circle cx="136" cy="166" r="3.8" fill="#fef9c3" />
+        <circle cx="174" cy="196" r="8" fill="#a3e635" fill-opacity="0.24" /><circle cx="174" cy="196" r="2.8" fill="#fef08a" />
+        <circle cx="212" cy="154" r="10" fill="#facc15" fill-opacity="0.26" /><circle cx="212" cy="154" r="3.4" fill="#fef9c3" />
+        <circle cx="256" cy="148" r="12" fill="#bef264" fill-opacity="0.3" /><circle cx="256" cy="148" r="4" fill="#fef9c3" />
+        <circle cx="292" cy="186" r="9" fill="#facc15" fill-opacity="0.24" /><circle cx="292" cy="186" r="3.2" fill="#fef08a" />
+        <circle cx="336" cy="162" r="10" fill="#a3e635" fill-opacity="0.26" /><circle cx="336" cy="162" r="3.4" fill="#fef9c3" />
+        <circle cx="64" cy="144" r="8" fill="#facc15" fill-opacity="0.22" /><circle cx="64" cy="144" r="2.6" fill="#fef08a" />
+      </svg>
+
+      <svg class="emblem emblem-autumn-dark" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="246" cy="86" r="52" fill="#fde047" fill-opacity="0.16" />
+        <circle cx="246" cy="86" r="34" fill="#fef3c7" stroke="#fbbf24" stroke-width="1.6" />
+        <path d="M180,98 Q200,88 220,98" stroke="#fed7aa" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45" />
+        <path d="M276,72 Q296,62 316,74" stroke="#fed7aa" stroke-width="3" stroke-linecap="round" stroke-opacity="0.45" />
+        <g transform="translate(132,96)">
+          <line x1="0" y1="-96" x2="0" y2="-32" stroke="#fbbf24" stroke-width="2" />
+          <polygon points="0,-32 9,-10 32,-10 14,5 20,28 0,14 -20,28 -14,5 -32,-10 -9,-10" fill="#ef4444" fill-opacity="0.82" stroke="#fde047" stroke-width="2" />
+          <circle cx="0" cy="-1" r="8" fill="#fde047" />
+          <line x1="0" y1="16" x2="0" y2="42" stroke="#fde047" stroke-width="1.8" />
+        </g>
+        <g transform="translate(314,126)">
+          <line x1="0" y1="-126" x2="0" y2="-22" stroke="#fbbf24" stroke-width="1.8" />
+          <circle cx="0" cy="0" r="20" fill="#f59e0b" fill-opacity="0.82" stroke="#fef08a" stroke-width="1.8" />
+          <line x1="0" y1="20" x2="0" y2="40" stroke="#ef4444" stroke-width="2" />
+        </g>
+        <path d="M40,280 Q180,224 360,248 L360,280 Z" fill="#291206" fill-opacity="0.9" />
+        <g fill="#451a03" stroke="#fb923c" stroke-width="0.9">
+          <circle cx="176" cy="230" r="5" /><path d="M170,256 L172,237 L180,237 L182,256 Z" />
+          <circle cx="198" cy="234" r="4.5" /><path d="M193,256 L194,240 L202,240 L203,256 Z" />
+        </g>
+        <line x1="184" y1="242" x2="210" y2="226" stroke="#fde047" stroke-width="1.4" />
+        <circle cx="212" cy="224" r="5" fill="#fde047" stroke="#ef4444" stroke-width="1.2" />
+      </svg>
+    </div>
+    <div class="hero-ambient" aria-hidden="true">
+      <span class="ambient-flake"></span><span class="ambient-flake"></span><span class="ambient-flake"></span>
+      <span class="ambient-flake"></span><span class="ambient-flake"></span><span class="ambient-flake"></span>
+      <span class="ambient-flake"></span><span class="ambient-flake"></span><span class="ambient-flake"></span>
+      <span class="ambient-flake"></span><span class="ambient-flake"></span><span class="ambient-flake"></span>
     </div>
     <div class="hero-inner">
       <div class="hero-kicker">Group Research Project (30%) &bull; Computer Vision &amp; Perceptive AI</div>
@@ -217,7 +372,7 @@
                 <td><strong>Ân, Lê Thiên Nguyễn</strong></td>
                 <td>21026033</td>
                 <td><a href="https://github.com/AnNguyenLe">@AnNguyenLe</a><br><small><a href="https://annguyenle.github.io/ComputerVision_n_PerceptiveAI/">Course Hub URL</a></small></td>
-                <td><span class="role-tag">Lead &middot; YOLOv10</span>Literature survey lead; <strong>YOLOv10</strong> (You Only Look Once v10, CNN / Convolutional Neural Network) baseline reproduction &amp; pipeline; G1/G2 synthesis.</td>
+                <td><span class="role-tag">Survey &middot; YOLOv10</span>Literature survey; <strong>YOLOv10</strong> (You Only Look Once v10, CNN / Convolutional Neural Network) baseline reproduction &amp; pipeline; G1/G2 synthesis.</td>
               </tr>
               <tr>
                 <td>2</td>
@@ -758,6 +913,7 @@ python3 scripts/check_env.py</code></pre>
     Computer Vision &amp; Perceptive AI &bull; Group Research Project (G1 Proposal) &bull;
     December 2026 – March 2027 &bull; Reproducible via GitHub Pages &amp; GitHub Repository
   </footer>
+
   <script>
     (function () {
       var links = Array.prototype.slice.call(document.querySelectorAll('.toc-sidebar a[href^="#"]'));
@@ -797,7 +953,8 @@ python3 scripts/check_env.py</code></pre>
       try { stored = localStorage.getItem('cv_hub_theme') || 'auto'; } catch (e) {}
       if (VALID.indexOf(stored) === -1) stored = 'auto';
       function apply(choice) {
-        document.documentElement.setAttribute('data-theme', choice === 'auto' ? autoSeason : choice);
+        var resolved = choice === 'auto' ? autoSeason : choice;
+        document.documentElement.setAttribute('data-theme', resolved);
         if (select) {
           select.value = choice;
           var autoOpt = select.querySelector('option[value="auto"]');
@@ -812,20 +969,13 @@ python3 scripts/check_env.py</code></pre>
         });
       }
 
-      function detectNightModeVN() {
-        try {
-          var hParts = new Intl.DateTimeFormat('en-GB', {
-            timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', hour12: false
-          }).formatToParts(new Date());
-          var hr = Number((hParts.find(function (p) { return p.type === 'hour'; }) || {}).value || 12) % 24;
-          return (hr >= 18 || hr < 6) ? 'dark' : 'light';
-        } catch (e) {
-          return 'light';
-        }
+      function detectNightModeLocal() {
+        var hr = new Date().getHours();
+        return (hr >= 18 || hr < 6) ? 'dark' : 'light';
       }
 
       var VALID_MODES = ['auto', 'light', 'dark'];
-      var modeSelect = document.getElementById('mode-select');
+      var modeSwitch = document.getElementById('mode-switch');
       var queryMode = null;
       try {
         var qm = new URLSearchParams(window.location.search).get('mode');
@@ -835,23 +985,22 @@ python3 scripts/check_env.py</code></pre>
       try { storedMode = localStorage.getItem('cv_hub_mode') || 'auto'; } catch (e) {}
       if (VALID_MODES.indexOf(storedMode) === -1) storedMode = 'auto';
       var activeMode = storedMode;
+      var currentResolvedMode = 'light';
 
       function applyMode(choice, resolvedOverride) {
-        var autoMode = detectNightModeVN();
-        var resolved = resolvedOverride || (choice === 'auto' ? autoMode : choice);
-        document.documentElement.setAttribute('data-mode', resolved);
-        if (modeSelect) {
-          modeSelect.value = choice;
-          var autoOpt = modeSelect.querySelector('option[value="auto"]');
-          if (autoOpt) autoOpt.textContent = autoMode === 'dark' ? 'Auto (🌙 Night)' : 'Auto (☀️ Day)';
+        var autoMode = detectNightModeLocal();
+        currentResolvedMode = resolvedOverride || (choice === 'auto' ? autoMode : choice);
+        document.documentElement.setAttribute('data-mode', currentResolvedMode);
+        if (modeSwitch) {
+          modeSwitch.setAttribute('aria-checked', currentResolvedMode === 'dark' ? 'true' : 'false');
         }
       }
 
       applyMode(activeMode, queryMode);
-      if (modeSelect) {
-        modeSelect.addEventListener('change', function () {
+      if (modeSwitch) {
+        modeSwitch.addEventListener('click', function () {
           queryMode = null;
-          activeMode = modeSelect.value;
+          activeMode = currentResolvedMode === 'dark' ? 'light' : 'dark';
           try { localStorage.setItem('cv_hub_mode', activeMode); } catch (e) {}
           applyMode(activeMode, null);
         });
@@ -860,9 +1009,6 @@ python3 scripts/check_env.py</code></pre>
         if (queryMode) return;
         if (activeMode === 'auto') {
           applyMode('auto', null);
-        } else if (modeSelect) {
-          var autoOpt = modeSelect.querySelector('option[value="auto"]');
-          if (autoOpt) autoOpt.textContent = detectNightModeVN() === 'dark' ? 'Auto (🌙 Night)' : 'Auto (☀️ Day)';
         }
       }, 30000);
 
