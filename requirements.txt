@@ -1,0 +1,15 @@
+# Core dependencies for adverse-weather real-time 2D (two-dimensional) detection experiments
+# Install PyTorch matching your platform — CUDA (Compute Unified Device Architecture) on cloud GPUs (Graphics Processing Units), MPS (Metal Performance Shaders) / CPU (Central Processing Unit) on Apple Silicon:
+#   https://pytorch.org/get-started/locally/
+torch>=2.2.0
+torchvision>=0.17.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
+pycocotools>=2.0.7
+
+# Official detector libraries (uncomment/install as needed in G3-G4 notebooks)
+# ultralytics>=8.2.0   # YOLOv10 / RT-DETR convenience wrappers
+# rfdetr               # RF-DETR (Apache-2.0 N/S/M/L weights)

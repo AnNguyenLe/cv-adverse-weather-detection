@@ -1,0 +1,33 @@
+# Datasets (never commit raw driving datasets)
+datasets/
+data/
+BDD100K/
+DAWN/
+ExDark/
+
+# Model weights & checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.safetensors
+weights/
+checkpoints/
+
+# Experiment runs & caches
+runs/
+outputs/
+wandb/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Virtual environments & OS files
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
