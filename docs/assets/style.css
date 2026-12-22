@@ -312,6 +312,47 @@ a:hover {
   font-weight: 600;
 }
 
+.breadcrumb-trail {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.crumb-sep {
+  opacity: 0.55;
+  user-select: none;
+}
+
+.crumb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.58rem;
+  border-radius: 6px;
+  background: var(--select-bg);
+  border: 1px solid var(--select-border);
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.crumb-link:hover {
+  border-color: var(--accent);
+  text-decoration: underline;
+}
+
+.crumb-hub {
+  border-color: var(--accent-border);
+}
+
+.toc-back-hub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  color: var(--primary-light) !important;
+}
+
 .paper-hero {
   position: relative;
   overflow: hidden;

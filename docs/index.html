@@ -46,7 +46,13 @@
   <div class="breadcrumb-bar">
     <div class="breadcrumb-inner">
       <!-- Switch An Nguyen-Le href to https://annguyenle.github.io/ once Layer 1 personal profile is published -->
-      <span><a href="https://github.com/AnNguyenLe">Ân, Lê Thiên Nguyễn</a> / <a href="https://annguyenle.github.io/ComputerVision_n_PerceptiveAI/">CV (Computer Vision) &amp; Perceptive AI Hub</a> / Group Research Project</span>
+      <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+        <a class="crumb-link" href="https://github.com/AnNguyenLe">Ân, Lê Thiên Nguyễn</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <a class="crumb-link crumb-hub" href="https://annguyenle.github.io/ComputerVision_n_PerceptiveAI/">&larr; CV (Computer Vision) &amp; Perceptive AI Hub</a>
+        <span class="crumb-sep" aria-hidden="true">/</span>
+        <a class="crumb-link" href="https://annguyenle.github.io/ComputerVision_n_PerceptiveAI/#group-project">Group Research Project</a>
+      </nav>
       <span class="breadcrumb-right">
         <select id="theme-select" class="theme-select" aria-label="Seasonal theme">
           <option value="auto">Auto (❄️ Winter)</option>
@@ -162,6 +168,7 @@
         <a class="ms-pill ms-link" href="#governance">View G1–G6 roadmap &rarr;</a>
       </div>
       <div class="hero-actions">
+        <a class="btn" href="https://annguyenle.github.io/ComputerVision_n_PerceptiveAI/#group-project">&larr; Course Hub</a>
         <a class="btn btn-primary" href="https://github.com/AnNguyenLe/cv-adverse-weather-detection">GitHub Code Repository</a>
       </div>
     </div>
@@ -186,6 +193,7 @@
       <ul class="toc-meta">
         <li><a href="#team">Team &amp; Task Division</a></li>
         <li><a href="#governance">Milestone &amp; Review Log</a></li>
+        <li><a class="toc-back-hub" href="https://annguyenle.github.io/ComputerVision_n_PerceptiveAI/#group-project">&larr; Back to Course Hub</a></li>
       </ul>
     </aside>
 
@@ -922,6 +930,15 @@ python3 scripts/check_env.py</code></pre>
           }
         }, { passive: true });
         updateProgress();
+      }
+
+      // Localhost preview helper: route Course Hub links to local server :8001
+      if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+        var HUB_PROD = 'https://annguyenle.github.io/ComputerVision_n_PerceptiveAI/';
+        var HUB_LOCAL = 'http://127.0.0.1:8001/';
+        Array.prototype.slice.call(document.querySelectorAll('a[href^="' + HUB_PROD + '"]')).forEach(function (a) {
+          a.setAttribute('href', a.getAttribute('href').replace(HUB_PROD, HUB_LOCAL));
+        });
       }
     })();
   </script>
