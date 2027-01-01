@@ -1,5 +1,5 @@
-# Core dependencies for adverse-weather real-time 2D (two-dimensional) detection experiments
-# Install PyTorch matching your platform — CUDA (Compute Unified Device Architecture) on cloud GPUs (Graphics Processing Units), MPS (Metal Performance Shaders) / CPU (Central Processing Unit) on Apple Silicon:
+# Core dependencies for adverse-weather real-time 2D detection experiments
+# Install PyTorch matching your platform — CUDA on cloud GPUs, MPS / CPU on Apple Silicon:
 #   https://pytorch.org/get-started/locally/
 torch>=2.2.0
 torchvision>=0.17.0
