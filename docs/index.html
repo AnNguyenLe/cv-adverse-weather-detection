@@ -400,7 +400,7 @@
                 <td><strong>Nguyễn Thế Quang</strong></td>
                 <td>21026042</td>
                 <td>GitHub TBD<br><small>Hub URL TBD</small></td>
-                <td><span class="role-tag">Ablation &middot; QA / Docs</span>Adaptive enhancement / weather-augmentation ablation; Results page, PDF (Portable Document Format) record, video &amp; reproducibility QA (Quality Assurance).</td>
+                <td><span class="role-tag">Ablation &middot; QA / Docs</span>Adaptive enhancement / weather-augmentation ablation; Results page, PDF record, video &amp; reproducibility QA.</td>
               </tr>
             </tbody>
           </table>
@@ -431,9 +431,9 @@
           <div class="tldr-card">
             <span class="tldr-label">Hardware budget</span>
             <ul class="tldr-list">
-              <li>Free-tier cloud <strong>GPU (Graphics Processing Unit)</strong></li>
+              <li>Free-tier cloud <strong>GPU</strong></li>
               <li>e.g., Google Colab / Kaggle</li>
-              <li>Batch-1 latency, FPS (Frames Per Second) &amp; peak VRAM (Video Random Access Memory)</li>
+              <li>Batch-1 latency, FPS &amp; peak VRAM</li>
             </ul>
           </div>
           <div class="tldr-card">
@@ -450,7 +450,7 @@
           <ul style="margin:0; padding-left:1.2rem;">
             <li>Camera leaderboards score sunny daytime photos, yet a top model can still miss pedestrians in rain or darkness — when liability and safety risk peak for AVs (Autonomous Vehicles) and ADAS (Advanced Driver-Assistance Systems).</li>
             <li>If shipping a perception stack tomorrow, should budget go into custom weather-cleanup modules (like IA-YOLO / Image-Adaptive YOLO) or into a stronger pretrained backbone and better training data (testing Weather-Aware RT-DETR's / Real-Time Detection Transformer's 2025 negative result)?</li>
-            <li>Goal: an apples-to-apples comparison guide on free-tier hardware weighing safety drop (&Delta;mAP / mean Average Precision &amp; pedestrian recall) against unit cost (parameters, GFLOPs / Giga Floating-Point Operations, VRAM / Video Random Access Memory, and FPS / Frames Per Second).</li>
+            <li>Goal: an apples-to-apples comparison guide on free-tier hardware weighing safety drop (&Delta;mAP / mean Average Precision &amp; pedestrian recall) against unit cost (parameters, GFLOPs / Giga Floating-Point Operations, VRAM, and FPS).</li>
           </ul>
         </div>
         <details class="clean-details">
@@ -463,7 +463,7 @@
                 <li><strong>2. What older research tried:</strong> Earlier work like <strong>IA-YOLO</strong> (Image-Adaptive YOLO / You Only Look Once, AAAI / Association for the Advancement of Artificial Intelligence 2022) added a small image-cleanup step before the detector and got better results in fog and darkness on older models.</li>
                 <li><strong>3. What newer research found:</strong> A recent study on <strong>Weather-Aware RT-DETR</strong> (Gharatappeh et al., 2025) tried adding weather-specific tricks to a newer Transformer-based detector — and found those tricks did not consistently beat the plain model. This raises a simple question: <em>do modern detectors need cleanup add-ons, or is a stronger modern design already enough?</em></li>
                 <li><strong>4. Three modern models we compare:</strong> To answer this fairly, we compare three fast models that skip the slow extra cleanup step called NMS (Non-Maximum Suppression): a classic grid-based CNN (Convolutional Neural Network) model (<strong>YOLOv10</strong> / You Only Look Once v10, NeurIPS / Neural Information Processing Systems 2024), a hybrid CNN-and-Transformer model (<strong>RT-DETR</strong> / Real-Time Detection Transformer, CVPR / Computer Vision and Pattern Recognition 2024), and a newer ViT (Vision Transformer) model built on DINOv2 (<strong>RF-DETR</strong> / Roboflow Detection Transformer, arXiv 2025).</li>
-                <li><strong>5. How we test them fairly:</strong> Running on free-tier cloud GPUs (Graphics Processing Units), we test all three models on the exact same driving photos: <strong>BDD100K</strong> (Berkeley DeepDrive 100K) for clear-to-bad-weather shifts, <strong>DAWN</strong> (Detection in Adverse Weather Nature) for severe real weather, and <strong>ExDark</strong> (Exclusively Dark) for extreme low light. First we verify at least one published baseline result, then we compare accuracy, how much accuracy drops in bad weather (&Delta;mAP / mean Average Precision), how often pedestrians and cyclists are missed, model size, and speed.</li>
+                <li><strong>5. How we test them fairly:</strong> Running on free-tier cloud GPUs, we test all three models on the exact same driving photos: <strong>BDD100K</strong> (Berkeley DeepDrive 100K) for clear-to-bad-weather shifts, <strong>DAWN</strong> (Detection in Adverse Weather Nature) for severe real weather, and <strong>ExDark</strong> (Exclusively Dark) for extreme low light. First we verify at least one published baseline result, then we compare accuracy, how much accuracy drops in bad weather (&Delta;mAP / mean Average Precision), how often pedestrians and cyclists are missed, model size, and speed.</li>
                 <li><strong>6. Final check (what we hope to learn):</strong> Finally, we test whether simple image-enhancement or extra bad-weather training photos genuinely help these modern models — giving a clear, practical guide for choosing a real-time detector in bad weather.</li>
               </ul>
             </div>
@@ -612,9 +612,9 @@
           <h3>RQ2 — Accuracy–Efficiency Pareto Trade-off</h3>
           <p class="rq-question">Which detector family delivers the best adverse-condition accuracy per unit of compute and latency on a constrained GPU?</p>
           <div class="rq-scope">
-            <span><strong>Budget:</strong> Free-tier cloud GPU (Graphics Processing Unit)</span>
+            <span><strong>Budget:</strong> Free-tier cloud GPU</span>
             <span><strong>Controls:</strong> Matched input resolution &amp; warm-up</span>
-            <span><strong>Metrics:</strong> mAP (mean Average Precision) vs. parameters, GFLOPs (Giga Floating-Point Operations), FPS (Frames Per Second) / ms (milliseconds)</span>
+            <span><strong>Metrics:</strong> mAP (mean Average Precision) vs. parameters, GFLOPs (Giga Floating-Point Operations), FPS / ms</span>
           </div>
           <div class="hyp-box"><span class="hyp-tag">H2</span><p><strong>YOLOv10-S</strong> will achieve lower latency and memory footprint, leaving a clear throughput-vs.-robustness frontier against RT-DETR and RF-DETR.</p></div>
         </div>
@@ -634,7 +634,7 @@
       <!-- SECTION 5 -->
       <section id="sec-5">
         <h2>5. Methodology and experimental design</h2>
-        <p class="fit-strip"><strong>Compute budget:</strong> Free-tier cloud GPU (Graphics Processing Unit, e.g., Google Colab / Kaggle) &middot; local Apple Silicon for prep &amp; plots &middot; no multi-GPU cluster needed</p>
+        <p class="fit-strip"><strong>Compute budget:</strong> Free-tier cloud GPU (e.g., Google Colab / Kaggle) &middot; local Apple Silicon for prep &amp; plots &middot; no multi-GPU cluster needed</p>
 
         <h3>5.1 Planned Datasets and Benchmarks</h3>
         <div class="table-wrap">
@@ -716,7 +716,7 @@
           </div>
           <div class="metric-card">
             <span class="metric-label">Efficiency (Free-Tier GPU)</span>
-            <p>Parameters (M — Millions), GFLOPs (Giga Floating-Point Operations), peak VRAM (Video Random Access Memory, GB / Gigabytes), batch-1 latency (ms / milliseconds per image &amp; FPS / Frames Per Second) with warm-up runs.</p>
+            <p>Parameters (M), GFLOPs (Giga Floating-Point Operations), peak VRAM (GB), batch-1 latency (ms per image &amp; FPS) with warm-up runs.</p>
           </div>
         </div>
 
@@ -794,7 +794,7 @@ python3 scripts/check_env.py</code></pre>
           </div>
           <div class="risk-card">
             <h4>Single-sensor scope</h4>
-            <p>RGB (Red, Green, Blue) camera only; real autonomous stacks fuse LiDAR (Light Detection and Ranging), radar, or thermal sensors to overcome optical limits.</p>
+            <p>RGB camera only; real autonomous stacks fuse LiDAR (Light Detection and Ranging), radar, or thermal sensors to overcome optical limits.</p>
           </div>
         </div>
       </section>
@@ -828,7 +828,7 @@ python3 scripts/check_env.py</code></pre>
       <!-- GOVERNANCE / MILESTONE LOG -->
       <section id="governance">
         <h2>Milestone Schedule &amp; Review Log</h2>
-        <p class="scope-line"><span class="scope-tag">Due G5 &middot; 2 Mar</span> Final PDF (Portable Document Format) report, ~10-min YouTube walkthrough, presentation slides, and contribution summary.</p>
+        <p class="scope-line"><span class="scope-tag">Due G5 &middot; 2 Mar</span> Final PDF report, ~10-min YouTube walkthrough, presentation slides, and contribution summary.</p>
         <details class="clean-details">
           <summary>Milestone schedule (G1–G6) &amp; review feedback log</summary>
           <div class="details-body">
